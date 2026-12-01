@@ -40,14 +40,12 @@
 
         <div class="form-group">
             <label for="password">Password</label>
-            <input type="password" name="password" id="password"
-                   style="width:100%;padding:9px 10px;border:1px solid #ccc;font-size:14px">
+            <input type="password" name="password" id="password">
         </div>
 
         <div class="form-group">
             <label for="password_confirmation">Konfirmasi Password</label>
-            <input type="password" name="password_confirmation" id="password_confirmation"
-                   style="width:100%;padding:9px 10px;border:1px solid #ccc;font-size:14px">
+            <input type="password" name="password_confirmation" id="password_confirmation">
         </div>
 
         <div class="actions">

@@ -10,9 +10,10 @@ use App\Http\Controllers\UserController;
 use App\Http\Middleware\CekRole;
 use Illuminate\Support\Facades\Route;
 
+// Halaman depan publik (landing page kafe)
 Route::get('/', function () {
-    return redirect()->route('beranda');
-});
+    return view('landing');
+})->name('home');
 
 // Hanya untuk yang BELUM login
 Route::middleware('guest')->group(function () {
