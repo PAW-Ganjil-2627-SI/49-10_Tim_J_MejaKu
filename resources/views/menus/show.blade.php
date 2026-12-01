@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', $menu->nama_item)
+@section('judul', $menu->nama_item)
 
-@section('content')
+@section('isi')
     <h1>{{ $menu->nama_item }}</h1>
     <p class="subtitle">Detail menu</p>
 

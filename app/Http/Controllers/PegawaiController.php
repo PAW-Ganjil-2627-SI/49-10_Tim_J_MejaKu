@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Models\Pegawai;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class PegawaiController extends Controller
 {
-    // READ: Menampilkan semua data pegawai
     public function index(Request $request)
     {
+        Gate::authorize('viewAny', Pegawai::class);
+
         $keyword = $request->search;
 
         $pegawai = Pegawai::when($keyword, function ($query) use ($keyword) {
@@ -24,15 +26,17 @@ class PegawaiController extends Controller
         return view('pegawai.index', compact('pegawai', 'keyword'));
     }
 
-    // Menampilkan halaman tambah pegawai
     public function create()
     {
+        Gate::authorize('create', Pegawai::class);
+
         return view('pegawai.create');
     }
 
-    // CREATE: Menyimpan data pegawai
     public function store(Request $request)
     {
+        Gate::authorize('create', Pegawai::class);
+
         $validated = $request->validate([
             'nama' => 'required|max:100',
             'posisi' => 'required|in:Chef,Waiter,Kasir',
@@ -46,18 +50,20 @@ class PegawaiController extends Controller
             ->with('success', 'Data pegawai berhasil ditambahkan!');
     }
 
-    // Menampilkan halaman edit pegawai
     public function edit($id)
     {
         $pegawai = Pegawai::findOrFail($id);
 
+        Gate::authorize('update', $pegawai);
+
         return view('pegawai.edit', compact('pegawai'));
     }
 
-    // UPDATE: Memperbarui data pegawai
     public function update(Request $request, $id)
     {
         $pegawai = Pegawai::findOrFail($id);
+
+        Gate::authorize('update', $pegawai);
 
         $validated = $request->validate([
             'nama' => 'required|max:100',
@@ -72,10 +78,12 @@ class PegawaiController extends Controller
             ->with('success', 'Data pegawai berhasil diperbarui!');
     }
 
-    // DELETE: Menghapus data pegawai
     public function destroy($id)
     {
         $pegawai = Pegawai::findOrFail($id);
+
+        Gate::authorize('delete', $pegawai);
+
         $pegawai->delete();
 
         return redirect()->route('pegawai.index')

@@ -6,26 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
-{
-    Schema::create('pegawais', function (Blueprint $table) {
-        $table->id();
-        $table->string('nama');
-        $table->string('jabatan');
-        $table->text('alamat');
-        $table->string('telepon');
-        $table->timestamps();
-    });
-}
+    {
+        Schema::create('pegawai', function (Blueprint $table) {
+            $table->id();
+            $table->string('nama', 100);
+            $table->enum('posisi', ['Chef', 'Waiter', 'Kasir']);
+            $table->string('jabatan', 100);
+            $table->string('kontak', 20);
+            // tanpa timestamps, karena model Pegawai memakai $timestamps = false
+        });
+    }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('pegawais');
+        Schema::dropIfExists('pegawai');
     }
 };

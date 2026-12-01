@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Menu')
+@section('judul', 'Tambah Menu')
 
-@section('content')
+@section('isi')
     <h1>Tambah Menu</h1>
     <p class="subtitle">Isi data menu baru</p>
 

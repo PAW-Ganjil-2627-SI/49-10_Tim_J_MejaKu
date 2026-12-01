@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Menu')
+@section('judul', 'Edit Menu')
 
-@section('content')
+@section('isi')
     <h1>Edit Menu</h1>
     <p class="subtitle">Ubah data menu</p>
 

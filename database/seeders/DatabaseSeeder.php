@@ -10,5 +10,8 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(UserSeeder::class);
         $this->call(MejaSeeder::class);
+        $this->call(MenuSeeder::class);
+        $this->call(PegawaiSeeder::class);
+        $this->call(SupplierSeeder::class);
     }
 }

@@ -1,13 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Kelola User')
+@section('judul', 'Kelola User')
 
-@section('content')
+@section('isi')
     <h1>Kelola User</h1>
     <p class="subtitle">Atur siapa yang boleh login dan apa perannya</p>
 
     @if (session('success'))
         <div class="alert">{{ session('success') }}</div>
+    @endif
+
+    @if (session('error'))
+        <div class="alert alert-error">{{ session('error') }}</div>
     @endif
 
     <div class="toolbar">
@@ -34,7 +38,7 @@
                     <td>{{ $user->email }}</td>
                     <td><span class="badge" style="margin:0">{{ $user->role }}</span></td>
                     <td>
-                        @if ($user->is_active)
+                        @if ($user->Aktif)
                             Aktif
                         @else
                             <span class="badge badge-off" style="margin:0">Nonaktif</span>
@@ -47,7 +51,7 @@
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit" class="btn btn-light">
-                                        {{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        {{ $user->Aktif ? 'Nonaktifkan' : 'Aktifkan' }}
                                     </button>
                                 </form>
 

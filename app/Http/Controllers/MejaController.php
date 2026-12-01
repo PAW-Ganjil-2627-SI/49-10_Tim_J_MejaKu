@@ -82,6 +82,12 @@ class MejaController extends Controller
     {
         Gate::authorize('delete', $meja);
 
+        // INTERAKSI antar modul: meja yang masih punya pesanan tidak boleh dihapus
+        if ($meja->orders()->exists()) {
+            return redirect()->route('meja.index')
+                ->with('error', 'Meja ' . $meja->nomor_meja . ' tidak bisa dihapus karena masih punya data pesanan.');
+        }
+
         $meja->delete();
 
         return redirect()->route('meja.index')->with('sukses', 'Data meja berhasil dihapus');

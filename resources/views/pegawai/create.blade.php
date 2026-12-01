@@ -1,47 +1,51 @@
+@extends('layouts.app')
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Tambah Pegawai</title>
-</head>
-<body>
+@section('judul', 'Tambah Pegawai')
 
-    <h2>Tambah Data Pegawai</h2>
+@section('isi')
+    <h1>Tambah Data Pegawai</h1>
 
     @if ($errors->any())
-        <ul style="color:red">
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
+        <div class="alert alert-error">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
     @endif
-    <form action="{{ route('pegawai.store') }}" method="POST">
+
+    <form action="{{ route('pegawai.store') }}" method="POST" class="form-box">
         @csrf
 
-        <label>Nama Pegawai</label><br>
-        <input type="text" name="nama" value="{{ old('nama') }}" required>
-        <br><br>
+        <div class="form-group">
+            <label>Nama Pegawai</label>
+            <input type="text" name="nama" value="{{ old('nama') }}" required>
+        </div>
 
-        <label>Posisi</label><br>
-        <select name="posisi" required>
-            <option value="">-- Pilih Posisi --</option>
-            <option value="Chef">Chef</option>
-            <option value="Waiter">Waiter</option>
-            <option value="Kasir">Kasir</option>
-        </select>
-        <br><br>
+        <div class="form-group">
+            <label>Posisi</label>
+            <select name="posisi" required>
+                <option value="">-- Pilih Posisi --</option>
+                @foreach (['Chef', 'Waiter', 'Kasir'] as $p)
+                    <option value="{{ $p }}" @selected(old('posisi') === $p)>{{ $p }}</option>
+                @endforeach
+            </select>
+        </div>
 
-        <label>Jabatan</label><br>
-        <input type="text" name="jabatan" value="{{ old('jabatan') }}" required>
-        <br><br>
+        <div class="form-group">
+            <label>Jabatan</label>
+            <input type="text" name="jabatan" value="{{ old('jabatan') }}" required>
+        </div>
 
-        <label>Kontak</label><br>
-        <input type="text" name="kontak" value="{{ old('kontak') }}" required>
-        <br><br>
+        <div class="form-group">
+            <label>Kontak</label>
+            <input type="text" name="kontak" value="{{ old('kontak') }}" required>
+        </div>
 
-        <button type="submit">Simpan</button>
-        <a href="{{ route('pegawai.index') }}">Kembali</a>
+        <div class="actions">
+            <button type="submit" class="hijau">Simpan</button>
+            <a href="{{ route('pegawai.index') }}" class="btn btn-light">Kembali</a>
+        </div>
     </form>
-
-</body>
-</html>
+@endsection

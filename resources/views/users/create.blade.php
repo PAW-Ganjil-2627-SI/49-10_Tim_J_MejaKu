@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah User')
+@section('judul', 'Tambah User')
 
-@section('content')
+@section('isi')
     <h1>Tambah User</h1>
     <p class="subtitle">Buat akun baru dan tentukan perannya</p>
 

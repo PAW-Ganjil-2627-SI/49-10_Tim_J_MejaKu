@@ -9,6 +9,10 @@
         <div class="pesan">{{ session('sukses') }}</div>
     @endif
 
+    @if (session('error'))
+        <div class="pesan error">{{ session('error') }}</div>
+    @endif
+
     <form method="get" action="{{ route('meja.index') }}">
         <input type="text" name="cari" placeholder="Cari nomor meja..." value="{{ request('cari') }}" style="width:60%">
         <button type="submit">Cari</button>
