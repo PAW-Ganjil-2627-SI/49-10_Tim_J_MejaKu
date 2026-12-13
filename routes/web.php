@@ -57,3 +57,8 @@ Route::middleware('auth')->group(function () {
         Route::patch('users/{user}/toggle', [UserController::class, 'toggle'])->name('users.toggle');
     });
 });
+
+// ===== API TESTING (TANPA LOGIN) =====
+Route::get('/api/meja', function () {
+    return \App\Models\Meja::all();
+});
