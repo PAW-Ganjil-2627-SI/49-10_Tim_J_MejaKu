@@ -55,5 +55,9 @@ Route::middleware('auth')->group(function () {
     Route::middleware(CekRole::class . ':admin')->group(function () {
         Route::resource('users', UserController::class)->only(['index', 'create', 'store', 'destroy']);
         Route::patch('users/{user}/toggle', [UserController::class, 'toggle'])->name('users.toggle');
+        });
     });
+
+    Route::get('/api/menus', function () {
+    return \App\Models\Menu::all();
 });
