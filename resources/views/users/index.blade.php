@@ -38,7 +38,7 @@
                     <td>{{ $user->email }}</td>
                     <td><span class="badge" style="margin:0">{{ $user->role }}</span></td>
                     <td>
-                        @if ($user->Aktif)
+                        @if ($user->aktif)
                             Aktif
                         @else
                             <span class="badge badge-off" style="margin:0">Nonaktif</span>
@@ -51,7 +51,7 @@
                                     @csrf
                                     @method('PATCH')
                                     <button type="submit" class="btn btn-light">
-                                        {{ $user->Aktif ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        {{ $user->aktif ? 'Nonaktifkan' : 'Aktifkan' }}
                                     </button>
                                 </form>
 

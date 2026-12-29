@@ -29,7 +29,7 @@ class UserController extends Controller
             'password' => 'required|string|min:6|confirmed',
         ]);
 
-        User::create($validated + ['is_active' => true]);
+        User::create($validated + ['aktif' => true]);
 
         return redirect()->route('users.index')
             ->with('success', 'User berhasil ditambahkan!');
@@ -42,7 +42,7 @@ class UserController extends Controller
             return back()->with('error', 'Anda tidak bisa menonaktifkan akun sendiri.');
         }
 
-        $user->update(['is_active' => ! $user->is_active]);
+        $user->update(['aktif' => ! $user->aktif]);
 
         return back()->with('success', 'Status user berhasil diubah!');
     }
